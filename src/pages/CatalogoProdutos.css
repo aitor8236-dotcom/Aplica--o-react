@@ -65,6 +65,12 @@
 }
 
 /* Contador de produtos */
+.counters-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
 .produtos-counter {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -73,11 +79,42 @@
   text-align: center;
   font-size: 1.1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 200px;
 }
 
 .produtos-counter strong {
   font-size: 1.3rem;
   font-weight: bold;
+}
+
+.carrinho-counter {
+  background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 200px;
+  animation: slideIn 0.3s ease;
+}
+
+.carrinho-counter strong {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsividade */

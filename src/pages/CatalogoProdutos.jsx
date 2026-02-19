@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import ProdutoCard from '../components/ProdutoCard'
+import CardProduto from '../components/CardProduto'
 import FormularioProduto from '../components/FormularioProduto'
 import './CatalogoProdutos.css'
 
@@ -52,6 +52,7 @@ const produtosIniciais = [
 function CatalogoProdutos() {
   const [produtos, setProdutos] = useState([])
   const [carregando, setCarregando] = useState(true)
+  const [produtosAdicionados, setProdutosAdicionados] = useState([])
 
   // Simular carregamento de dados da API com useEffect
   useEffect(() => {
@@ -72,6 +73,19 @@ function CatalogoProdutos() {
   const adicionarProduto = (novoProduto) => {
     setProdutos([...produtos, novoProduto])
     alert(`Produto "${novoProduto.nome}" adicionado com sucesso!`)
+  }
+
+  // Função para toggle (adicionar/remover do carrinho)
+  const toggleProdutoCarrinho = (produtoId) => {
+    setProdutosAdicionados(prevState => {
+      if (prevState.includes(produtoId)) {
+        // Remover do carrinho
+        return prevState.filter(id => id !== produtoId)
+      } else {
+        // Adicionar ao carrinho
+        return [...prevState, produtoId]
+      }
+    })
   }
 
   return (
@@ -95,12 +109,15 @@ function CatalogoProdutos() {
         ) : (
           <div className="produtos-grid">
             {produtos.map((produto) => (
-              <ProdutoCard
+              <CardProduto
                 key={produto.id}
+                id={produto.id}
                 nome={produto.nome}
                 preco={produto.preco}
                 imagem={produto.imagem}
                 descricao={produto.descricao}
+                adicionado={produtosAdicionados.includes(produto.id)}
+                onToggleAdicionar={toggleProdutoCarrinho}
               />
             ))}
           </div>
@@ -109,8 +126,15 @@ function CatalogoProdutos() {
 
       {/* Contador de produtos */}
       {!carregando && produtos.length > 0 && (
-        <div className="produtos-counter">
-          Total de produtos: <strong>{produtos.length}</strong>
+        <div className="counters-container">
+          <div className="produtos-counter">
+            Total de produtos: <strong>{produtos.length}</strong>
+          </div>
+          {produtosAdicionados.length > 0 && (
+            <div className="carrinho-counter">
+              🛒 No carrinho: <strong>{produtosAdicionados.length}</strong>
+            </div>
+          )}
         </div>
       )}
     </div>
